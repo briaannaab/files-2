@@ -21,10 +21,9 @@ export default function App() {
         placeholder="Enter your name"
         className="border p-2 rounded mb-4 w-full max-w-sm"
       />
-      <button onClick={handleGreeting} className="bg-blue-500 text-white px-4 py-2 rounded">
-        Greet Me
-      </button>
-      {greeting && <p className="text-green-600 text-xl mt-4">{greeting}</p>}
+      <p className="text-2xl mb-4">
+        {name ? `Hello, ${name}!` : "Hello Stranger!"}
+        </p>
     </div>          
   );
 }
