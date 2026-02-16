@@ -1,0 +1,62 @@
+import  { useState } from "react";
+
+export default function App() {
+  const [num1, setNum1] = useState("");
+  const [num2, setNum2] = useState("");
+  const [result, setResult] = useState(null);
+
+  const handleNum1Change = (e) => {
+    setNum1(e.target.value);
+  };
+
+  const handleNum2Change = (e) => {
+    setNum2(e.target.value);
+  };
+
+  const calculateResult = () => {
+    const sum = parseFloat(num1) + parseFloat(num2);
+    setResult(sum);
+
+  };
+  const calculate =(operation) => {
+    const n1 =parseFloat(num1);
+    const n2 =parseFloat(num2);
+    
+    if(operation === "add") setResult(n1 + n2);
+    else if(operation === "subtract") setResult(n1 - n2);
+    else if(operation === "multiply") setResult(n1 * n2);
+    else if(operation === "divide") setResult(n1 / n2);
+  }
+  return (
+    <div className="p-8">
+      <h1 className="text-3xl mb-4">Simple Calculator</h1>
+      <input
+        type="number"
+        value={num1}
+        onChange={handleNum1Change}
+        placeholder="Enter first number"
+        className="border p-2 rounded mb-4 w    -full max-w-sm"
+      />
+      <input
+        type="number"
+        value={num2}
+        onChange={handleNum2Change}
+        placeholder="Enter second number"
+        className="border p-2 rounded mb-4 w-full max-w-sm"
+      />
+      <button onClick={calculateResult} className="bg-green-500 text-white px-4 py-2 rounded">
+        Calculate
+      </button>
+      <button onClick={() => setResult(parseFloat(num1) - parseFloat(num2))} className="bg-yellow-500 text-white px-4 py-2 rounded ml-4">
+        Subtract
+      </button>
+      <button onClick={() => setResult(parseFloat(num1) * parseFloat(num2))} className="bg-blue-500 text-white px-4 py-2 rounded ml-4">
+        Multiply
+      </button>
+      <button onClick={() => setResult(parseFloat(num1) / parseFloat(num2))} className="bg-purple-500 text-white px-4 py-2 rounded ml-4">
+        Divide
+      </button>
+      {result !== null && <p className="text-green-600 text-xl mt-4">Result: {result}</p>}
+    </div>
+  );
+}   
