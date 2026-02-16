@@ -1,0 +1,24 @@
+import { useState } from "react";
+
+export default function App() {
+  const [count, setCount] = useState(0);
+  
+  return (
+    <div className ="p-8">
+        <h1 className="text-3xl mb-4">Click counter</h1>
+      <p className= "text-6xl md:text-4xl font-bold my-4">You clicked {count} times</p>
+      <button onClick={() => setCount(count + 1)}>
+        Click me
+      </button>
+      {count >= 10 && <p className="text-green-600 text-xl mt-4">🎉 You reached 10 clicks!</p>}
+      <button onClick={() => setCount(0)} className="mt-4 bg-red-500 text-white px-4 py-2 rounded">
+        Reset
+      </button> 
+      {count >= 10 && <p className="text-gray-600 text-sm mt-2">reset</p>   }
+      <button onClick={() => setCount(count - 1)} className="mt-4 bg-yellow-500 text-white px-4 py-2 rounded">
+        Decrease
+      </button>
+      {count < 0 && <p className="text-red-600 text-sm mt-2">Count cannot be negative!</p>}
+    </div>
+  );
+}
