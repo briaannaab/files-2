@@ -1,0 +1,30 @@
+import { useState } from "react";
+
+export default function App() {
+  const [name, setName] = useState("");
+  const [greeting, setGreeting] = useState("");
+
+  const handleNameChange = (e) => {
+    setName(e.target.value);
+  };
+
+  const handleGreeting = () => {
+    setGreeting(`Hello, ${name}!`);
+  };
+  return(
+    <div className="p-8">
+      <h1 className="text-3xl mb-4">Name Greeter</h1>
+      <input
+        type="text"
+        value={name}
+        onChange={handleNameChange}
+        placeholder="Enter your name"
+        className="border p-2 rounded mb-4 w-full max-w-sm"
+      />
+      <button onClick={handleGreeting} className="bg-blue-500 text-white px-4 py-2 rounded">
+        Greet Me
+      </button>
+      {greeting && <p className="text-green-600 text-xl mt-4">{greeting}</p>}
+    </div>          
+  );
+}
