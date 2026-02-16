@@ -1,0 +1,24 @@
+import { useState } from "react";
+
+export default function App() {
+  const [isDark, setIsDark] = useState(false);
+
+  const toggleDarkMode = () => {
+    setIsDark(!isDark);
+  };
+
+  return (
+    <div className={`min-h-screen p-8 ${isDark ? 'bg-gray-900 text-white' : 'bg-gray-100 text-gray-900'}`}>
+      <h1 className="text-4xl font-bold mb-6">Light/Dark Mode Toggle</h1>
+      <button
+        onClick={toggleDarkMode}
+        className={`px-4 py-2 rounded ${isDark ? 'bg-gray-700 text-white' : 'bg-white border border-gray-300 hover:bg-gray-200'}`}
+      >
+        {isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+      </button>
+      <p className="mt-4 text-lg">
+        light/dark mode toggle.
+      </p>
+    </div>
+    );
+    }   
